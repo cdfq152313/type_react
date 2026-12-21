@@ -1,7 +1,7 @@
 /// Support for doing something awesome.
 ///
 /// More dartdocs go here.
-library type_react;
+library;
 
 export 'src/type_react_base.dart';
 export 'src/dom_props.dart';

@@ -7,19 +7,20 @@ import 'package:react/react_client/react_interop.dart';
 abstract class TypedProps {
   TypedProps({this.key, this.ref, this.children});
 
-  final String key;
-  final Ref ref;
-  final List children;
+  final String? key;
+  final Ref? ref;
+  final List? children;
 
   Map toMap();
 
   ReactDartComponentFactoryProxy2<Component2> get factoryProxy;
 
   ReactElement get r {
-    if (children == null) {
+    final c = children;
+    if (c == null) {
       return factoryProxy(toMap());
     } else {
-      return factoryProxy(toMap(), autoKey(runtimeType.toString(), children));
+      return factoryProxy(toMap(), autoKey(runtimeType.toString(), c));
     }
   }
 }
@@ -27,13 +28,13 @@ abstract class TypedProps {
 mixin ComponentProps {
   // No setter in ComponentProps
   @override
-  noSuchMethod(Invocation invocation) => throw UnimplementedError('ComponentProps Unimplemented');
+  dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError('ComponentProps Unimplemented');
 }
 
 mixin ComponentState {
   // No setter in ComponentState
   @override
-  noSuchMethod(Invocation invocation) => throw UnimplementedError('ComponentState Unimplemented');
+  dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError('ComponentState Unimplemented');
 }
 
 abstract class TypedState {
@@ -56,7 +57,7 @@ abstract class TypedComponent2<T extends TypedProps, S extends TypedState> exten
 
 List autoKey(String tag, List elements) {
   return elements.mapIndexed((i, e) {
-    if (e is ReactElement && e.key == null) {
+    if (e is ReactElement && (e.key as String?) == null) {
       final map = JsBackedMap.from({'key': '$tag-$i'});
       return React.cloneElement(e, map.jsObject);
     } else {

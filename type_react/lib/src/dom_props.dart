@@ -3,243 +3,243 @@ import 'dart:collection';
 import 'package:react/react.dart';
 import 'package:react/react_client/react_interop.dart';
 
-class DomProps extends MapMixin {
+class DomProps extends MapMixin<String, dynamic> {
   final propsMap = <String, dynamic>{};
 
   @override
-  operator [](Object key) => propsMap[key];
+  dynamic operator [](Object? key) => propsMap[key];
 
   @override
-  void operator []=(key, value) => value == null ? propsMap.remove(key) : propsMap[key] = value;
+  void operator []=(String key, dynamic value) => value == null ? propsMap.remove(key) : propsMap[key] = value;
 
   @override
   void clear() => propsMap.clear();
 
   @override
-  Iterable get keys => propsMap.keys;
+  Iterable<String> get keys => propsMap.keys;
 
   @override
-  remove(Object key) => propsMap.remove(key);
+  dynamic remove(Object? key) => propsMap.remove(key);
 
-  String get key => propsMap['key'];
+  String? get key => propsMap['key'] as String?;
 
-  set key(String v) => this['key'] = v;
+  set key(String? v) => this['key'] = v;
 
-  Ref get ref => propsMap['ref'];
+  Ref? get ref => propsMap['ref'] as Ref?;
 
-  set ref(Ref v) => this['ref'] = v;
+  set ref(Ref? v) => this['ref'] = v;
 
-  int get cols => propsMap['cols'];
+  int? get cols => propsMap['cols'] as int?;
 
-  set cols(int v) => this['cols'] = v;
+  set cols(int? v) => this['cols'] = v;
 
-  int get minLength => propsMap['minLength'];
+  int? get minLength => propsMap['minLength'] as int?;
 
-  set minLength(int v) => this['minLength'] = v;
+  set minLength(int? v) => this['minLength'] = v;
 
-  int get rows => propsMap['rows'];
+  int? get rows => propsMap['rows'] as int?;
 
-  set rows(int v) => this['rows'] = v;
+  set rows(int? v) => this['rows'] = v;
 
-  int get size => propsMap['size'];
+  int? get size => propsMap['size'] as int?;
 
-  set size(int v) => this['size'] = v;
+  set size(int? v) => this['size'] = v;
 
-  int get span => propsMap['span'];
+  int? get span => propsMap['span'] as int?;
 
-  set span(int v) => this['span'] = v;
+  set span(int? v) => this['span'] = v;
 
-  int get start => propsMap['start'];
+  int? get start => propsMap['start'] as int?;
 
-  set start(int v) => this['start'] = v;
+  set start(int? v) => this['start'] = v;
 
-  num get high => propsMap['high'];
+  num? get high => propsMap['high'] as num?;
 
-  set high(num v) => this['high'] = v;
+  set high(num? v) => this['high'] = v;
 
-  num get low => propsMap['low'];
+  num? get low => propsMap['low'] as num?;
 
-  set low(num v) => this['low'] = v;
+  set low(num? v) => this['low'] = v;
 
-  num get marginHeight => propsMap['marginHeight'];
+  num? get marginHeight => propsMap['marginHeight'] as num?;
 
-  set marginHeight(num v) => this['marginHeight'] = v;
+  set marginHeight(num? v) => this['marginHeight'] = v;
 
-  num get marginWidth => propsMap['marginWidth'];
+  num? get marginWidth => propsMap['marginWidth'] as num?;
 
-  set marginWidth(num v) => this['marginWidth'] = v;
+  set marginWidth(num? v) => this['marginWidth'] = v;
 
-  num get optimum => propsMap['optimum'];
+  num? get optimum => propsMap['optimum'] as num?;
 
-  set optimum(num v) => this['optimum'] = v;
+  set optimum(num? v) => this['optimum'] = v;
 
-  bool get htmlDefault => propsMap['htmlDefault'];
+  bool? get htmlDefault => propsMap['htmlDefault'] as bool?;
 
-  set htmlDefault(bool v) => this['htmlDefault'] = v;
+  set htmlDefault(bool? v) => this['htmlDefault'] = v;
 
-  String get htmlIs => propsMap['htmlIs'];
+  String? get htmlIs => propsMap['htmlIs'] as String?;
 
-  set htmlIs(String v) => this['htmlIs'] = v;
+  set htmlIs(String? v) => this['htmlIs'] = v;
 
-  bool get allowFullScreen => propsMap['allowFullScreen'];
+  bool? get allowFullScreen => propsMap['allowFullScreen'] as bool?;
 
-  set allowFullScreen(bool v) => this['allowFullScreen'] = v;
+  set allowFullScreen(bool? v) => this['allowFullScreen'] = v;
 
-  bool get async => propsMap['async'];
+  bool? get async => propsMap['async'] as bool?;
 
-  set async(bool v) => this['async'] = v;
+  set async(bool? v) => this['async'] = v;
 
-  bool get autoPlay => propsMap['autoPlay'];
+  bool? get autoPlay => propsMap['autoPlay'] as bool?;
 
-  set autoPlay(bool v) => this['autoPlay'] = v;
+  set autoPlay(bool? v) => this['autoPlay'] = v;
 
-  bool get checked => propsMap['checked'];
+  bool? get checked => propsMap['checked'] as bool?;
 
-  set checked(bool v) => this['checked'] = v;
+  set checked(bool? v) => this['checked'] = v;
 
-  bool get controls => propsMap['controls'];
+  bool? get controls => propsMap['controls'] as bool?;
 
-  set controls(bool v) => this['controls'] = v;
+  set controls(bool? v) => this['controls'] = v;
 
-  bool get defer => propsMap['defer'];
+  bool? get defer => propsMap['defer'] as bool?;
 
-  set defer(bool v) => this['defer'] = v;
+  set defer(bool? v) => this['defer'] = v;
 
-  bool get disabled => propsMap['disabled'];
+  bool? get disabled => propsMap['disabled'] as bool?;
 
-  set disabled(bool v) => this['disabled'] = v;
+  set disabled(bool? v) => this['disabled'] = v;
 
-  bool get formNoValidate => propsMap['formNoValidate'];
+  bool? get formNoValidate => propsMap['formNoValidate'] as bool?;
 
-  set formNoValidate(bool v) => this['formNoValidate'] = v;
+  set formNoValidate(bool? v) => this['formNoValidate'] = v;
 
-  bool get hidden => propsMap['hidden'];
+  bool? get hidden => propsMap['hidden'] as bool?;
 
-  set hidden(bool v) => this['hidden'] = v;
+  set hidden(bool? v) => this['hidden'] = v;
 
-  bool get loop => propsMap['loop'];
+  bool? get loop => propsMap['loop'] as bool?;
 
-  set loop(bool v) => this['loop'] = v;
+  set loop(bool? v) => this['loop'] = v;
 
-  bool get multiple => propsMap['multiple'];
+  bool? get multiple => propsMap['multiple'] as bool?;
 
-  set multiple(bool v) => this['multiple'] = v;
+  set multiple(bool? v) => this['multiple'] = v;
 
-  bool get muted => propsMap['muted'];
+  bool? get muted => propsMap['muted'] as bool?;
 
-  set muted(bool v) => this['muted'] = v;
+  set muted(bool? v) => this['muted'] = v;
 
-  bool get noValidate => propsMap['noValidate'];
+  bool? get noValidate => propsMap['noValidate'] as bool?;
 
-  set noValidate(bool v) => this['noValidate'] = v;
+  set noValidate(bool? v) => this['noValidate'] = v;
 
-  bool get open => propsMap['open'];
+  bool? get open => propsMap['open'] as bool?;
 
-  set open(bool v) => this['open'] = v;
+  set open(bool? v) => this['open'] = v;
 
-  bool get readOnly => propsMap['readOnly'];
+  bool? get readOnly => propsMap['readOnly'] as bool?;
 
-  set readOnly(bool v) => this['readOnly'] = v;
+  set readOnly(bool? v) => this['readOnly'] = v;
 
-  bool get required => propsMap['required'];
+  bool? get required => propsMap['required'] as bool?;
 
-  set required(bool v) => this['required'] = v;
+  set required(bool? v) => this['required'] = v;
 
-  bool get reversed => propsMap['reversed'];
+  bool? get reversed => propsMap['reversed'] as bool?;
 
-  set reversed(bool v) => this['reversed'] = v;
+  set reversed(bool? v) => this['reversed'] = v;
 
-  bool get scoped => propsMap['scoped'];
+  bool? get scoped => propsMap['scoped'] as bool?;
 
-  set scoped(bool v) => this['scoped'] = v;
+  set scoped(bool? v) => this['scoped'] = v;
 
-  bool get seamless => propsMap['seamless'];
+  bool? get seamless => propsMap['seamless'] as bool?;
 
-  set seamless(bool v) => this['seamless'] = v;
+  set seamless(bool? v) => this['seamless'] = v;
 
-  bool get selected => propsMap['selected'];
+  bool? get selected => propsMap['selected'] as bool?;
 
-  set selected(bool v) => this['selected'] = v;
+  set selected(bool? v) => this['selected'] = v;
 
-  String get challenge => propsMap['challenge'];
+  String? get challenge => propsMap['challenge'] as String?;
 
-  set challenge(String v) => this['challenge'] = v;
+  set challenge(String? v) => this['challenge'] = v;
 
-  String get cite => propsMap['cite'];
+  String? get cite => propsMap['cite'] as String?;
 
-  set cite(String v) => this['cite'] = v;
+  set cite(String? v) => this['cite'] = v;
 
-  String get className => propsMap['className'];
+  String? get className => propsMap['className'] as String?;
 
-  set className(String v) => this['className'] = v;
+  set className(String? v) => this['className'] = v;
 
-  String get controlsList => propsMap['controlsList'];
+  String? get controlsList => propsMap['controlsList'] as String?;
 
-  set controlsList(String v) => this['controlsList'] = v;
+  set controlsList(String? v) => this['controlsList'] = v;
 
-  String get formAction => propsMap['formAction'];
+  String? get formAction => propsMap['formAction'] as String?;
 
-  set formAction(String v) => this['formAction'] = v;
+  set formAction(String? v) => this['formAction'] = v;
 
-  String get formEncType => propsMap['formEncType'];
+  String? get formEncType => propsMap['formEncType'] as String?;
 
-  set formEncType(String v) => this['formEncType'] = v;
+  set formEncType(String? v) => this['formEncType'] = v;
 
-  String get formMethod => propsMap['formMethod'];
+  String? get formMethod => propsMap['formMethod'] as String?;
 
-  set formMethod(String v) => this['formMethod'] = v;
+  set formMethod(String? v) => this['formMethod'] = v;
 
-  String get formTarget => propsMap['formTarget'];
+  String? get formTarget => propsMap['formTarget'] as String?;
 
-  set formTarget(String v) => this['formTarget'] = v;
+  set formTarget(String? v) => this['formTarget'] = v;
 
-  String get headers => propsMap['headers'];
+  String? get headers => propsMap['headers'] as String?;
 
-  set headers(String v) => this['headers'] = v;
+  set headers(String? v) => this['headers'] = v;
 
-  String get id => propsMap['id'];
+  String? get id => propsMap['id'] as String?;
 
-  set id(String v) => this['id'] = v;
+  set id(String? v) => this['id'] = v;
 
-  String get inputMode => propsMap['inputMode'];
+  String? get inputMode => propsMap['inputMode'] as String?;
 
-  set inputMode(String v) => this['inputMode'] = v;
+  set inputMode(String? v) => this['inputMode'] = v;
 
-  String get integrity => propsMap['integrity'];
+  String? get integrity => propsMap['integrity'] as String?;
 
-  set integrity(String v) => this['integrity'] = v;
+  set integrity(String? v) => this['integrity'] = v;
 
-  String get keyParams => propsMap['keyParams'];
+  String? get keyParams => propsMap['keyParams'] as String?;
 
-  set keyParams(String v) => this['keyParams'] = v;
+  set keyParams(String? v) => this['keyParams'] = v;
 
-  String get keyType => propsMap['keyType'];
+  String? get keyType => propsMap['keyType'] as String?;
 
-  set keyType(String v) => this['keyType'] = v;
+  set keyType(String? v) => this['keyType'] = v;
 
-  String get kind => propsMap['kind'];
+  String? get kind => propsMap['kind'] as String?;
 
-  set kind(String v) => this['kind'] = v;
+  set kind(String? v) => this['kind'] = v;
 
-  String get nonce => propsMap['nonce'];
+  String? get nonce => propsMap['nonce'] as String?;
 
-  set nonce(String v) => this['nonce'] = v;
+  set nonce(String? v) => this['nonce'] = v;
 
-  String get srcLang => propsMap['srcLang'];
+  String? get srcLang => propsMap['srcLang'] as String?;
 
-  set srcLang(String v) => this['srcLang'] = v;
+  set srcLang(String? v) => this['srcLang'] = v;
 
-  String get summary => propsMap['summary'];
+  String? get summary => propsMap['summary'] as String?;
 
-  set summary(String v) => this['summary'] = v;
+  set summary(String? v) => this['summary'] = v;
 
-  String get title => propsMap['title'];
+  String? get title => propsMap['title'] as String?;
 
-  set title(String v) => this['title'] = v;
+  set title(String? v) => this['title'] = v;
 
-  String get wrap => propsMap['wrap'];
+  String? get wrap => propsMap['wrap'] as String?;
 
-  set wrap(String v) => this['wrap'] = v;
+  set wrap(String? v) => this['wrap'] = v;
 
   dynamic get accept => propsMap['accept'];
 
@@ -513,372 +513,372 @@ class DomProps extends MapMixin {
 
   set wmode(dynamic v) => this['wmode'] = v;
 
-  AnimationEventCallback get onAnimationEnd => propsMap['onAnimationEnd'];
+  AnimationEventCallback? get onAnimationEnd => propsMap['onAnimationEnd'] as AnimationEventCallback?;
 
-  set onAnimationEnd(AnimationEventCallback v) => this['onAnimationEnd'] = v;
+  set onAnimationEnd(AnimationEventCallback? v) => this['onAnimationEnd'] = v;
 
-  AnimationEventCallback get onAnimationIteration => propsMap['onAnimationIteration'];
+  AnimationEventCallback? get onAnimationIteration => propsMap['onAnimationIteration'] as AnimationEventCallback?;
 
-  set onAnimationIteration(AnimationEventCallback v) => this['onAnimationIteration'] = v;
+  set onAnimationIteration(AnimationEventCallback? v) => this['onAnimationIteration'] = v;
 
-  AnimationEventCallback get onAnimationStart => propsMap['onAnimationStart'];
+  AnimationEventCallback? get onAnimationStart => propsMap['onAnimationStart'] as AnimationEventCallback?;
 
-  set onAnimationStart(AnimationEventCallback v) => this['onAnimationStart'] = v;
+  set onAnimationStart(AnimationEventCallback? v) => this['onAnimationStart'] = v;
 
-  ClipboardEventCallback get onCopy => propsMap['onCopy'];
+  ClipboardEventCallback? get onCopy => propsMap['onCopy'] as ClipboardEventCallback?;
 
-  set onCopy(ClipboardEventCallback v) => this['onCopy'] = v;
+  set onCopy(ClipboardEventCallback? v) => this['onCopy'] = v;
 
-  ClipboardEventCallback get onCut => propsMap['onCut'];
+  ClipboardEventCallback? get onCut => propsMap['onCut'] as ClipboardEventCallback?;
 
-  set onCut(ClipboardEventCallback v) => this['onCut'] = v;
+  set onCut(ClipboardEventCallback? v) => this['onCut'] = v;
 
-  ClipboardEventCallback get onPaste => propsMap['onPaste'];
+  ClipboardEventCallback? get onPaste => propsMap['onPaste'] as ClipboardEventCallback?;
 
-  set onPaste(ClipboardEventCallback v) => this['onPaste'] = v;
+  set onPaste(ClipboardEventCallback? v) => this['onPaste'] = v;
 
-  KeyboardEventCallback get onKeyDown => propsMap['onKeyDown'];
+  KeyboardEventCallback? get onKeyDown => propsMap['onKeyDown'] as KeyboardEventCallback?;
 
-  set onKeyDown(KeyboardEventCallback v) => this['onKeyDown'] = v;
+  set onKeyDown(KeyboardEventCallback? v) => this['onKeyDown'] = v;
 
-  KeyboardEventCallback get onKeyPress => propsMap['onKeyPress'];
+  KeyboardEventCallback? get onKeyPress => propsMap['onKeyPress'] as KeyboardEventCallback?;
 
-  set onKeyPress(KeyboardEventCallback v) => this['onKeyPress'] = v;
+  set onKeyPress(KeyboardEventCallback? v) => this['onKeyPress'] = v;
 
-  KeyboardEventCallback get onKeyUp => propsMap['onKeyUp'];
+  KeyboardEventCallback? get onKeyUp => propsMap['onKeyUp'] as KeyboardEventCallback?;
 
-  set onKeyUp(KeyboardEventCallback v) => this['onKeyUp'] = v;
+  set onKeyUp(KeyboardEventCallback? v) => this['onKeyUp'] = v;
 
-  FocusEventCallback get onFocus => propsMap['onFocus'];
+  FocusEventCallback? get onFocus => propsMap['onFocus'] as FocusEventCallback?;
 
-  set onFocus(FocusEventCallback v) => this['onFocus'] = v;
+  set onFocus(FocusEventCallback? v) => this['onFocus'] = v;
 
-  FocusEventCallback get onBlur => propsMap['onBlur'];
+  FocusEventCallback? get onBlur => propsMap['onBlur'] as FocusEventCallback?;
 
-  set onBlur(FocusEventCallback v) => this['onBlur'] = v;
+  set onBlur(FocusEventCallback? v) => this['onBlur'] = v;
 
-  FormEventCallback get onChange => propsMap['onChange'];
+  FormEventCallback? get onChange => propsMap['onChange'] as FormEventCallback?;
 
-  set onChange(FormEventCallback v) => this['onChange'] = v;
+  set onChange(FormEventCallback? v) => this['onChange'] = v;
 
-  FormEventCallback get onInput => propsMap['onInput'];
+  FormEventCallback? get onInput => propsMap['onInput'] as FormEventCallback?;
 
-  set onInput(FormEventCallback v) => this['onInput'] = v;
+  set onInput(FormEventCallback? v) => this['onInput'] = v;
 
-  FormEventCallback get onSubmit => propsMap['onSubmit'];
+  FormEventCallback? get onSubmit => propsMap['onSubmit'] as FormEventCallback?;
 
-  set onSubmit(FormEventCallback v) => this['onSubmit'] = v;
+  set onSubmit(FormEventCallback? v) => this['onSubmit'] = v;
 
-  FormEventCallback get onReset => propsMap['onReset'];
+  FormEventCallback? get onReset => propsMap['onReset'] as FormEventCallback?;
 
-  set onReset(FormEventCallback v) => this['onReset'] = v;
+  set onReset(FormEventCallback? v) => this['onReset'] = v;
 
-  MouseEventCallback get onClick => propsMap['onClick'];
+  MouseEventCallback? get onClick => propsMap['onClick'] as MouseEventCallback?;
 
-  set onClick(MouseEventCallback v) => this['onClick'] = v;
+  set onClick(MouseEventCallback? v) => this['onClick'] = v;
 
-  MouseEventCallback get onContextMenu => propsMap['onContextMenu'];
+  MouseEventCallback? get onContextMenu => propsMap['onContextMenu'] as MouseEventCallback?;
 
-  set onContextMenu(MouseEventCallback v) => this['onContextMenu'] = v;
+  set onContextMenu(MouseEventCallback? v) => this['onContextMenu'] = v;
 
-  MouseEventCallback get onDoubleClick => propsMap['onDoubleClick'];
+  MouseEventCallback? get onDoubleClick => propsMap['onDoubleClick'] as MouseEventCallback?;
 
-  set onDoubleClick(MouseEventCallback v) => this['onDoubleClick'] = v;
+  set onDoubleClick(MouseEventCallback? v) => this['onDoubleClick'] = v;
 
-  MouseEventCallback get onDrag => propsMap['onDrag'];
+  MouseEventCallback? get onDrag => propsMap['onDrag'] as MouseEventCallback?;
 
-  set onDrag(MouseEventCallback v) => this['onDrag'] = v;
+  set onDrag(MouseEventCallback? v) => this['onDrag'] = v;
 
-  MouseEventCallback get onDragEnd => propsMap['onDragEnd'];
+  MouseEventCallback? get onDragEnd => propsMap['onDragEnd'] as MouseEventCallback?;
 
-  set onDragEnd(MouseEventCallback v) => this['onDragEnd'] = v;
+  set onDragEnd(MouseEventCallback? v) => this['onDragEnd'] = v;
 
-  MouseEventCallback get onDragEnter => propsMap['onDragEnter'];
+  MouseEventCallback? get onDragEnter => propsMap['onDragEnter'] as MouseEventCallback?;
 
-  set onDragEnter(MouseEventCallback v) => this['onDragEnter'] = v;
+  set onDragEnter(MouseEventCallback? v) => this['onDragEnter'] = v;
 
-  MouseEventCallback get onDragExit => propsMap['onDragExit'];
+  MouseEventCallback? get onDragExit => propsMap['onDragExit'] as MouseEventCallback?;
 
-  set onDragExit(MouseEventCallback v) => this['onDragExit'] = v;
+  set onDragExit(MouseEventCallback? v) => this['onDragExit'] = v;
 
-  MouseEventCallback get onDragLeave => propsMap['onDragLeave'];
+  MouseEventCallback? get onDragLeave => propsMap['onDragLeave'] as MouseEventCallback?;
 
-  set onDragLeave(MouseEventCallback v) => this['onDragLeave'] = v;
+  set onDragLeave(MouseEventCallback? v) => this['onDragLeave'] = v;
 
-  MouseEventCallback get onDragOver => propsMap['onDragOver'];
+  MouseEventCallback? get onDragOver => propsMap['onDragOver'] as MouseEventCallback?;
 
-  set onDragOver(MouseEventCallback v) => this['onDragOver'] = v;
+  set onDragOver(MouseEventCallback? v) => this['onDragOver'] = v;
 
-  MouseEventCallback get onDragStart => propsMap['onDragStart'];
+  MouseEventCallback? get onDragStart => propsMap['onDragStart'] as MouseEventCallback?;
 
-  set onDragStart(MouseEventCallback v) => this['onDragStart'] = v;
+  set onDragStart(MouseEventCallback? v) => this['onDragStart'] = v;
 
-  MouseEventCallback get onDrop => propsMap['onDrop'];
+  MouseEventCallback? get onDrop => propsMap['onDrop'] as MouseEventCallback?;
 
-  set onDrop(MouseEventCallback v) => this['onDrop'] = v;
+  set onDrop(MouseEventCallback? v) => this['onDrop'] = v;
 
-  MouseEventCallback get onMouseDown => propsMap['onMouseDown'];
+  MouseEventCallback? get onMouseDown => propsMap['onMouseDown'] as MouseEventCallback?;
 
-  set onMouseDown(MouseEventCallback v) => this['onMouseDown'] = v;
+  set onMouseDown(MouseEventCallback? v) => this['onMouseDown'] = v;
 
-  MouseEventCallback get onMouseEnter => propsMap['onMouseEnter'];
+  MouseEventCallback? get onMouseEnter => propsMap['onMouseEnter'] as MouseEventCallback?;
 
-  set onMouseEnter(MouseEventCallback v) => this['onMouseEnter'] = v;
+  set onMouseEnter(MouseEventCallback? v) => this['onMouseEnter'] = v;
 
-  MouseEventCallback get onMouseLeave => propsMap['onMouseLeave'];
+  MouseEventCallback? get onMouseLeave => propsMap['onMouseLeave'] as MouseEventCallback?;
 
-  set onMouseLeave(MouseEventCallback v) => this['onMouseLeave'] = v;
+  set onMouseLeave(MouseEventCallback? v) => this['onMouseLeave'] = v;
 
-  MouseEventCallback get onMouseMove => propsMap['onMouseMove'];
+  MouseEventCallback? get onMouseMove => propsMap['onMouseMove'] as MouseEventCallback?;
 
-  set onMouseMove(MouseEventCallback v) => this['onMouseMove'] = v;
+  set onMouseMove(MouseEventCallback? v) => this['onMouseMove'] = v;
 
-  MouseEventCallback get onMouseOut => propsMap['onMouseOut'];
+  MouseEventCallback? get onMouseOut => propsMap['onMouseOut'] as MouseEventCallback?;
 
-  set onMouseOut(MouseEventCallback v) => this['onMouseOut'] = v;
+  set onMouseOut(MouseEventCallback? v) => this['onMouseOut'] = v;
 
-  MouseEventCallback get onMouseOver => propsMap['onMouseOver'];
+  MouseEventCallback? get onMouseOver => propsMap['onMouseOver'] as MouseEventCallback?;
 
-  set onMouseOver(MouseEventCallback v) => this['onMouseOver'] = v;
+  set onMouseOver(MouseEventCallback? v) => this['onMouseOver'] = v;
 
-  MouseEventCallback get onMouseUp => propsMap['onMouseUp'];
+  MouseEventCallback? get onMouseUp => propsMap['onMouseUp'] as MouseEventCallback?;
 
-  set onMouseUp(MouseEventCallback v) => this['onMouseUp'] = v;
+  set onMouseUp(MouseEventCallback? v) => this['onMouseUp'] = v;
 
-  PointerEventCallback get onPointerCancel => propsMap['onPointerCancel'];
+  PointerEventCallback? get onPointerCancel => propsMap['onPointerCancel'] as PointerEventCallback?;
 
-  set onPointerCancel(PointerEventCallback v) => this['onPointerCancel'] = v;
+  set onPointerCancel(PointerEventCallback? v) => this['onPointerCancel'] = v;
 
-  PointerEventCallback get onPointerDown => propsMap['onPointerDown'];
+  PointerEventCallback? get onPointerDown => propsMap['onPointerDown'] as PointerEventCallback?;
 
-  set onPointerDown(PointerEventCallback v) => this['onPointerDown'] = v;
+  set onPointerDown(PointerEventCallback? v) => this['onPointerDown'] = v;
 
-  PointerEventCallback get onPointerEnter => propsMap['onPointerEnter'];
+  PointerEventCallback? get onPointerEnter => propsMap['onPointerEnter'] as PointerEventCallback?;
 
-  set onPointerEnter(PointerEventCallback v) => this['onPointerEnter'] = v;
+  set onPointerEnter(PointerEventCallback? v) => this['onPointerEnter'] = v;
 
-  PointerEventCallback get onPointerLeave => propsMap['onPointerLeave'];
+  PointerEventCallback? get onPointerLeave => propsMap['onPointerLeave'] as PointerEventCallback?;
 
-  set onPointerLeave(PointerEventCallback v) => this['onPointerLeave'] = v;
+  set onPointerLeave(PointerEventCallback? v) => this['onPointerLeave'] = v;
 
-  PointerEventCallback get onPointerMove => propsMap['onPointerMove'];
+  PointerEventCallback? get onPointerMove => propsMap['onPointerMove'] as PointerEventCallback?;
 
-  set onPointerMove(PointerEventCallback v) => this['onPointerMove'] = v;
+  set onPointerMove(PointerEventCallback? v) => this['onPointerMove'] = v;
 
-  PointerEventCallback get onPointerOver => propsMap['onPointerOver'];
+  PointerEventCallback? get onPointerOver => propsMap['onPointerOver'] as PointerEventCallback?;
 
-  set onPointerOver(PointerEventCallback v) => this['onPointerOver'] = v;
+  set onPointerOver(PointerEventCallback? v) => this['onPointerOver'] = v;
 
-  PointerEventCallback get onPointerOut => propsMap['onPointerOut'];
+  PointerEventCallback? get onPointerOut => propsMap['onPointerOut'] as PointerEventCallback?;
 
-  set onPointerOut(PointerEventCallback v) => this['onPointerOut'] = v;
+  set onPointerOut(PointerEventCallback? v) => this['onPointerOut'] = v;
 
-  PointerEventCallback get onPointerUp => propsMap['onPointerUp'];
+  PointerEventCallback? get onPointerUp => propsMap['onPointerUp'] as PointerEventCallback?;
 
-  set onPointerUp(PointerEventCallback v) => this['onPointerUp'] = v;
+  set onPointerUp(PointerEventCallback? v) => this['onPointerUp'] = v;
 
-  TouchEventCallback get onTouchCancel => propsMap['onTouchCancel'];
+  TouchEventCallback? get onTouchCancel => propsMap['onTouchCancel'] as TouchEventCallback?;
 
-  set onTouchCancel(TouchEventCallback v) => this['onTouchCancel'] = v;
+  set onTouchCancel(TouchEventCallback? v) => this['onTouchCancel'] = v;
 
-  TouchEventCallback get onTouchEnd => propsMap['onTouchEnd'];
+  TouchEventCallback? get onTouchEnd => propsMap['onTouchEnd'] as TouchEventCallback?;
 
-  set onTouchEnd(TouchEventCallback v) => this['onTouchEnd'] = v;
+  set onTouchEnd(TouchEventCallback? v) => this['onTouchEnd'] = v;
 
-  TouchEventCallback get onTouchMove => propsMap['onTouchMove'];
+  TouchEventCallback? get onTouchMove => propsMap['onTouchMove'] as TouchEventCallback?;
 
-  set onTouchMove(TouchEventCallback v) => this['onTouchMove'] = v;
+  set onTouchMove(TouchEventCallback? v) => this['onTouchMove'] = v;
 
-  TouchEventCallback get onTouchStart => propsMap['onTouchStart'];
+  TouchEventCallback? get onTouchStart => propsMap['onTouchStart'] as TouchEventCallback?;
 
-  set onTouchStart(TouchEventCallback v) => this['onTouchStart'] = v;
+  set onTouchStart(TouchEventCallback? v) => this['onTouchStart'] = v;
 
-  TransitionEventCallback get onTransitionEnd => propsMap['onTransitionEnd'];
+  TransitionEventCallback? get onTransitionEnd => propsMap['onTransitionEnd'] as TransitionEventCallback?;
 
-  set onTransitionEnd(TransitionEventCallback v) => this['onTransitionEnd'] = v;
+  set onTransitionEnd(TransitionEventCallback? v) => this['onTransitionEnd'] = v;
 
-  UIEventCallback get onScroll => propsMap['onScroll'];
+  UIEventCallback? get onScroll => propsMap['onScroll'] as UIEventCallback?;
 
-  set onScroll(UIEventCallback v) => this['onScroll'] = v;
+  set onScroll(UIEventCallback? v) => this['onScroll'] = v;
 
-  WheelEventCallback get onWheel => propsMap['onWheel'];
+  WheelEventCallback? get onWheel => propsMap['onWheel'] as WheelEventCallback?;
 
-  set onWheel(WheelEventCallback v) => this['onWheel'] = v;
+  set onWheel(WheelEventCallback? v) => this['onWheel'] = v;
 
-  ClipboardEventCallback get onCopyCapture => propsMap['onCopyCapture'];
+  ClipboardEventCallback? get onCopyCapture => propsMap['onCopyCapture'] as ClipboardEventCallback?;
 
-  set onCopyCapture(ClipboardEventCallback v) => this['onCopyCapture'] = v;
+  set onCopyCapture(ClipboardEventCallback? v) => this['onCopyCapture'] = v;
 
-  ClipboardEventCallback get onCutCapture => propsMap['onCutCapture'];
+  ClipboardEventCallback? get onCutCapture => propsMap['onCutCapture'] as ClipboardEventCallback?;
 
-  set onCutCapture(ClipboardEventCallback v) => this['onCutCapture'] = v;
+  set onCutCapture(ClipboardEventCallback? v) => this['onCutCapture'] = v;
 
-  ClipboardEventCallback get onPasteCapture => propsMap['onPasteCapture'];
+  ClipboardEventCallback? get onPasteCapture => propsMap['onPasteCapture'] as ClipboardEventCallback?;
 
-  set onPasteCapture(ClipboardEventCallback v) => this['onPasteCapture'] = v;
+  set onPasteCapture(ClipboardEventCallback? v) => this['onPasteCapture'] = v;
 
-  KeyboardEventCallback get onKeyDownCapture => propsMap['onKeyDownCapture'];
+  KeyboardEventCallback? get onKeyDownCapture => propsMap['onKeyDownCapture'] as KeyboardEventCallback?;
 
-  set onKeyDownCapture(KeyboardEventCallback v) => this['onKeyDownCapture'] = v;
+  set onKeyDownCapture(KeyboardEventCallback? v) => this['onKeyDownCapture'] = v;
 
-  KeyboardEventCallback get onKeyPressCapture => propsMap['onKeyPressCapture'];
+  KeyboardEventCallback? get onKeyPressCapture => propsMap['onKeyPressCapture'] as KeyboardEventCallback?;
 
-  set onKeyPressCapture(KeyboardEventCallback v) => this['onKeyPressCapture'] = v;
+  set onKeyPressCapture(KeyboardEventCallback? v) => this['onKeyPressCapture'] = v;
 
-  KeyboardEventCallback get onKeyUpCapture => propsMap['onKeyUpCapture'];
+  KeyboardEventCallback? get onKeyUpCapture => propsMap['onKeyUpCapture'] as KeyboardEventCallback?;
 
-  set onKeyUpCapture(KeyboardEventCallback v) => this['onKeyUpCapture'] = v;
+  set onKeyUpCapture(KeyboardEventCallback? v) => this['onKeyUpCapture'] = v;
 
-  FocusEventCallback get onFocusCapture => propsMap['onFocusCapture'];
+  FocusEventCallback? get onFocusCapture => propsMap['onFocusCapture'] as FocusEventCallback?;
 
-  set onFocusCapture(FocusEventCallback v) => this['onFocusCapture'] = v;
+  set onFocusCapture(FocusEventCallback? v) => this['onFocusCapture'] = v;
 
-  FocusEventCallback get onBlurCapture => propsMap['onBlurCapture'];
+  FocusEventCallback? get onBlurCapture => propsMap['onBlurCapture'] as FocusEventCallback?;
 
-  set onBlurCapture(FocusEventCallback v) => this['onBlurCapture'] = v;
+  set onBlurCapture(FocusEventCallback? v) => this['onBlurCapture'] = v;
 
-  FormEventCallback get onChangeCapture => propsMap['onChangeCapture'];
+  FormEventCallback? get onChangeCapture => propsMap['onChangeCapture'] as FormEventCallback?;
 
-  set onChangeCapture(FormEventCallback v) => this['onChangeCapture'] = v;
+  set onChangeCapture(FormEventCallback? v) => this['onChangeCapture'] = v;
 
-  FormEventCallback get onInputCapture => propsMap['onInputCapture'];
+  FormEventCallback? get onInputCapture => propsMap['onInputCapture'] as FormEventCallback?;
 
-  set onInputCapture(FormEventCallback v) => this['onInputCapture'] = v;
+  set onInputCapture(FormEventCallback? v) => this['onInputCapture'] = v;
 
-  FormEventCallback get onSubmitCapture => propsMap['onSubmitCapture'];
+  FormEventCallback? get onSubmitCapture => propsMap['onSubmitCapture'] as FormEventCallback?;
 
-  set onSubmitCapture(FormEventCallback v) => this['onSubmitCapture'] = v;
+  set onSubmitCapture(FormEventCallback? v) => this['onSubmitCapture'] = v;
 
-  FormEventCallback get onResetCapture => propsMap['onResetCapture'];
+  FormEventCallback? get onResetCapture => propsMap['onResetCapture'] as FormEventCallback?;
 
-  set onResetCapture(FormEventCallback v) => this['onResetCapture'] = v;
+  set onResetCapture(FormEventCallback? v) => this['onResetCapture'] = v;
 
-  MouseEventCallback get onClickCapture => propsMap['onClickCapture'];
+  MouseEventCallback? get onClickCapture => propsMap['onClickCapture'] as MouseEventCallback?;
 
-  set onClickCapture(MouseEventCallback v) => this['onClickCapture'] = v;
+  set onClickCapture(MouseEventCallback? v) => this['onClickCapture'] = v;
 
-  MouseEventCallback get onContextMenuCapture => propsMap['onContextMenuCapture'];
+  MouseEventCallback? get onContextMenuCapture => propsMap['onContextMenuCapture'] as MouseEventCallback?;
 
-  set onContextMenuCapture(MouseEventCallback v) => this['onContextMenuCapture'] = v;
+  set onContextMenuCapture(MouseEventCallback? v) => this['onContextMenuCapture'] = v;
 
-  MouseEventCallback get onDoubleClickCapture => propsMap['onDoubleClickCapture'];
+  MouseEventCallback? get onDoubleClickCapture => propsMap['onDoubleClickCapture'] as MouseEventCallback?;
 
-  set onDoubleClickCapture(MouseEventCallback v) => this['onDoubleClickCapture'] = v;
+  set onDoubleClickCapture(MouseEventCallback? v) => this['onDoubleClickCapture'] = v;
 
-  MouseEventCallback get onDragCapture => propsMap['onDragCapture'];
+  MouseEventCallback? get onDragCapture => propsMap['onDragCapture'] as MouseEventCallback?;
 
-  set onDragCapture(MouseEventCallback v) => this['onDragCapture'] = v;
+  set onDragCapture(MouseEventCallback? v) => this['onDragCapture'] = v;
 
-  MouseEventCallback get onDragEndCapture => propsMap['onDragEndCapture'];
+  MouseEventCallback? get onDragEndCapture => propsMap['onDragEndCapture'] as MouseEventCallback?;
 
-  set onDragEndCapture(MouseEventCallback v) => this['onDragEndCapture'] = v;
+  set onDragEndCapture(MouseEventCallback? v) => this['onDragEndCapture'] = v;
 
-  MouseEventCallback get onDragEnterCapture => propsMap['onDragEnterCapture'];
+  MouseEventCallback? get onDragEnterCapture => propsMap['onDragEnterCapture'] as MouseEventCallback?;
 
-  set onDragEnterCapture(MouseEventCallback v) => this['onDragEnterCapture'] = v;
+  set onDragEnterCapture(MouseEventCallback? v) => this['onDragEnterCapture'] = v;
 
-  MouseEventCallback get onDragExitCapture => propsMap['onDragExitCapture'];
+  MouseEventCallback? get onDragExitCapture => propsMap['onDragExitCapture'] as MouseEventCallback?;
 
-  set onDragExitCapture(MouseEventCallback v) => this['onDragExitCapture'] = v;
+  set onDragExitCapture(MouseEventCallback? v) => this['onDragExitCapture'] = v;
 
-  MouseEventCallback get onDragLeaveCapture => propsMap['onDragLeaveCapture'];
+  MouseEventCallback? get onDragLeaveCapture => propsMap['onDragLeaveCapture'] as MouseEventCallback?;
 
-  set onDragLeaveCapture(MouseEventCallback v) => this['onDragLeaveCapture'] = v;
+  set onDragLeaveCapture(MouseEventCallback? v) => this['onDragLeaveCapture'] = v;
 
-  MouseEventCallback get onDragOverCapture => propsMap['onDragOverCapture'];
+  MouseEventCallback? get onDragOverCapture => propsMap['onDragOverCapture'] as MouseEventCallback?;
 
-  set onDragOverCapture(MouseEventCallback v) => this['onDragOverCapture'] = v;
+  set onDragOverCapture(MouseEventCallback? v) => this['onDragOverCapture'] = v;
 
-  MouseEventCallback get onDragStartCapture => propsMap['onDragStartCapture'];
+  MouseEventCallback? get onDragStartCapture => propsMap['onDragStartCapture'] as MouseEventCallback?;
 
-  set onDragStartCapture(MouseEventCallback v) => this['onDragStartCapture'] = v;
+  set onDragStartCapture(MouseEventCallback? v) => this['onDragStartCapture'] = v;
 
-  MouseEventCallback get onDropCapture => propsMap['onDropCapture'];
+  MouseEventCallback? get onDropCapture => propsMap['onDropCapture'] as MouseEventCallback?;
 
-  set onDropCapture(MouseEventCallback v) => this['onDropCapture'] = v;
+  set onDropCapture(MouseEventCallback? v) => this['onDropCapture'] = v;
 
-  MouseEventCallback get onMouseDownCapture => propsMap['onMouseDownCapture'];
+  MouseEventCallback? get onMouseDownCapture => propsMap['onMouseDownCapture'] as MouseEventCallback?;
 
-  set onMouseDownCapture(MouseEventCallback v) => this['onMouseDownCapture'] = v;
+  set onMouseDownCapture(MouseEventCallback? v) => this['onMouseDownCapture'] = v;
 
-  MouseEventCallback get onMouseEnterCapture => propsMap['onMouseEnterCapture'];
+  MouseEventCallback? get onMouseEnterCapture => propsMap['onMouseEnterCapture'] as MouseEventCallback?;
 
-  set onMouseEnterCapture(MouseEventCallback v) => this['onMouseEnterCapture'] = v;
+  set onMouseEnterCapture(MouseEventCallback? v) => this['onMouseEnterCapture'] = v;
 
-  MouseEventCallback get onMouseLeaveCapture => propsMap['onMouseLeaveCapture'];
+  MouseEventCallback? get onMouseLeaveCapture => propsMap['onMouseLeaveCapture'] as MouseEventCallback?;
 
-  set onMouseLeaveCapture(MouseEventCallback v) => this['onMouseLeaveCapture'] = v;
+  set onMouseLeaveCapture(MouseEventCallback? v) => this['onMouseLeaveCapture'] = v;
 
-  MouseEventCallback get onMouseMoveCapture => propsMap['onMouseMoveCapture'];
+  MouseEventCallback? get onMouseMoveCapture => propsMap['onMouseMoveCapture'] as MouseEventCallback?;
 
-  set onMouseMoveCapture(MouseEventCallback v) => this['onMouseMoveCapture'] = v;
+  set onMouseMoveCapture(MouseEventCallback? v) => this['onMouseMoveCapture'] = v;
 
-  MouseEventCallback get onMouseOutCapture => propsMap['onMouseOutCapture'];
+  MouseEventCallback? get onMouseOutCapture => propsMap['onMouseOutCapture'] as MouseEventCallback?;
 
-  set onMouseOutCapture(MouseEventCallback v) => this['onMouseOutCapture'] = v;
+  set onMouseOutCapture(MouseEventCallback? v) => this['onMouseOutCapture'] = v;
 
-  MouseEventCallback get onMouseOverCapture => propsMap['onMouseOverCapture'];
+  MouseEventCallback? get onMouseOverCapture => propsMap['onMouseOverCapture'] as MouseEventCallback?;
 
-  set onMouseOverCapture(MouseEventCallback v) => this['onMouseOverCapture'] = v;
+  set onMouseOverCapture(MouseEventCallback? v) => this['onMouseOverCapture'] = v;
 
-  MouseEventCallback get onMouseUpCapture => propsMap['onMouseUpCapture'];
+  MouseEventCallback? get onMouseUpCapture => propsMap['onMouseUpCapture'] as MouseEventCallback?;
 
-  set onMouseUpCapture(MouseEventCallback v) => this['onMouseUpCapture'] = v;
+  set onMouseUpCapture(MouseEventCallback? v) => this['onMouseUpCapture'] = v;
 
-  PointerEventCallback get onGotPointerCapture => propsMap['onGotPointerCapture'];
+  PointerEventCallback? get onGotPointerCapture => propsMap['onGotPointerCapture'] as PointerEventCallback?;
 
-  set onGotPointerCapture(PointerEventCallback v) => this['onGotPointerCapture'] = v;
+  set onGotPointerCapture(PointerEventCallback? v) => this['onGotPointerCapture'] = v;
 
-  PointerEventCallback get onLostPointerCapture => propsMap['onLostPointerCapture'];
+  PointerEventCallback? get onLostPointerCapture => propsMap['onLostPointerCapture'] as PointerEventCallback?;
 
-  set onLostPointerCapture(PointerEventCallback v) => this['onLostPointerCapture'] = v;
+  set onLostPointerCapture(PointerEventCallback? v) => this['onLostPointerCapture'] = v;
 
-  TouchEventCallback get onTouchCancelCapture => propsMap['onTouchCancelCapture'];
+  TouchEventCallback? get onTouchCancelCapture => propsMap['onTouchCancelCapture'] as TouchEventCallback?;
 
-  set onTouchCancelCapture(TouchEventCallback v) => this['onTouchCancelCapture'] = v;
+  set onTouchCancelCapture(TouchEventCallback? v) => this['onTouchCancelCapture'] = v;
 
-  TouchEventCallback get onTouchEndCapture => propsMap['onTouchEndCapture'];
+  TouchEventCallback? get onTouchEndCapture => propsMap['onTouchEndCapture'] as TouchEventCallback?;
 
-  set onTouchEndCapture(TouchEventCallback v) => this['onTouchEndCapture'] = v;
+  set onTouchEndCapture(TouchEventCallback? v) => this['onTouchEndCapture'] = v;
 
-  TouchEventCallback get onTouchMoveCapture => propsMap['onTouchMoveCapture'];
+  TouchEventCallback? get onTouchMoveCapture => propsMap['onTouchMoveCapture'] as TouchEventCallback?;
 
-  set onTouchMoveCapture(TouchEventCallback v) => this['onTouchMoveCapture'] = v;
+  set onTouchMoveCapture(TouchEventCallback? v) => this['onTouchMoveCapture'] = v;
 
-  TouchEventCallback get onTouchStartCapture => propsMap['onTouchStartCapture'];
+  TouchEventCallback? get onTouchStartCapture => propsMap['onTouchStartCapture'] as TouchEventCallback?;
 
-  set onTouchStartCapture(TouchEventCallback v) => this['onTouchStartCapture'] = v;
+  set onTouchStartCapture(TouchEventCallback? v) => this['onTouchStartCapture'] = v;
 
-  UIEventCallback get onScrollCapture => propsMap['onScrollCapture'];
+  UIEventCallback? get onScrollCapture => propsMap['onScrollCapture'] as UIEventCallback?;
 
-  set onScrollCapture(UIEventCallback v) => this['onScrollCapture'] = v;
+  set onScrollCapture(UIEventCallback? v) => this['onScrollCapture'] = v;
 
-  WheelEventCallback get onWheelCapture => propsMap['onWheelCapture'];
+  WheelEventCallback? get onWheelCapture => propsMap['onWheelCapture'] as WheelEventCallback?;
 
-  set onWheelCapture(WheelEventCallback v) => this['onWheelCapture'] = v;
+  set onWheelCapture(WheelEventCallback? v) => this['onWheelCapture'] = v;
 
-  bool get defaultChecked => propsMap['defaultChecked'];
+  bool? get defaultChecked => propsMap['defaultChecked'] as bool?;
 
-  set defaultChecked(bool v) => this['defaultChecked'] = v;
+  set defaultChecked(bool? v) => this['defaultChecked'] = v;
 
   dynamic get defaultValue => propsMap['defaultValue'];
 
   set defaultValue(dynamic v) => this['defaultValue'] = v;
 
-  bool get autoFocus => propsMap['autoFocus'];
+  bool? get autoFocus => propsMap['autoFocus'] as bool?;
 
-  set autoFocus(bool v) => this['autoFocus'] = v;
+  set autoFocus(bool? v) => this['autoFocus'] = v;
 }
 
-typedef DomEventCallback(SyntheticEvent event);
-typedef AnimationEventCallback(SyntheticAnimationEvent event);
-typedef ClipboardEventCallback(SyntheticClipboardEvent event);
-typedef KeyboardEventCallback(SyntheticKeyboardEvent event);
-typedef FocusEventCallback(SyntheticFocusEvent event);
-typedef FormEventCallback(SyntheticFormEvent event);
-typedef MouseEventCallback(SyntheticMouseEvent event);
-typedef PointerEventCallback(SyntheticPointerEvent event);
-typedef TouchEventCallback(SyntheticTouchEvent event);
-typedef TransitionEventCallback(SyntheticTransitionEvent event);
-typedef UIEventCallback(SyntheticUIEvent event);
-typedef WheelEventCallback(SyntheticWheelEvent event);
+typedef DomEventCallback = dynamic Function(SyntheticEvent event);
+typedef AnimationEventCallback = dynamic Function(SyntheticAnimationEvent event);
+typedef ClipboardEventCallback = dynamic Function(SyntheticClipboardEvent event);
+typedef KeyboardEventCallback = dynamic Function(SyntheticKeyboardEvent event);
+typedef FocusEventCallback = dynamic Function(SyntheticFocusEvent event);
+typedef FormEventCallback = dynamic Function(SyntheticFormEvent event);
+typedef MouseEventCallback = dynamic Function(SyntheticMouseEvent event);
+typedef PointerEventCallback = dynamic Function(SyntheticPointerEvent event);
+typedef TouchEventCallback = dynamic Function(SyntheticTouchEvent event);
+typedef TransitionEventCallback = dynamic Function(SyntheticTransitionEvent event);
+typedef UIEventCallback = dynamic Function(SyntheticUIEvent event);
+typedef WheelEventCallback = dynamic Function(SyntheticWheelEvent event);

@@ -1,14 +1,15 @@
 name: type_react
 description: A Flutter-Style static typing react.
 repository: https://github.com/cdfq152313/type_react
-version: 0.3.0
+version: 1.0.0
 
 environment:
-  sdk: '>=2.11.0 <3.0.0'
+  sdk: '>=3.0.0 <4.0.0'
 
 dependencies:
-  react:
+  collection: ^1.18.0
+  react: ^7.3.0
 
 dev_dependencies:
-  lints: ^1.0.0
-  test: ^1.16.0
+  lints: ^5.0.0
+  test: ^1.25.0

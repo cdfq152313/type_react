@@ -18,9 +18,9 @@ mixin _$CoolWidget on TypedProps {
     return {
       if (p.key != null) 'key': p.key,
       if (p.ref != null) 'ref': p.ref,
-      if (p.headline != null) 'headline': p.headline,
+      'headline': p.headline,
       if (p.text != null) 'text': p.text,
-      if (p.counter != null) 'counter': p.counter,
+      'counter': p.counter,
       if (p.fStr != null) 'fStr': p.fStr
     };
   }
@@ -32,22 +32,22 @@ class _$CoolWidgetTypedProps with ComponentProps implements CoolWidget {
   final Map props;
 
   @override
-  List<dynamic> get children => props['children'];
+  List<dynamic>? get children => props['children'] as List<dynamic>?;
 
   @override
-  String get headline => props['headline'];
+  String get headline => props['headline'] as String;
 
   @override
-  String get text => props['text'];
+  String? get text => props['text'] as String?;
 
   @override
-  int get counter => props['counter'];
+  int get counter => props['counter'] as int;
 
   @override
-  String Function() get fStr => props['fStr'];
+  String Function()? get fStr => props['fStr'] as String Function()?;
 }
 
-Map get _$defaultCoolWidgetProps => CoolWidget(null).toMap();
+Map get _$defaultCoolWidgetProps => <String, dynamic>{};
 
 /// Register component
 final _$CoolWidgetRegister = registerComponent2(() => CoolWidgetComponent())

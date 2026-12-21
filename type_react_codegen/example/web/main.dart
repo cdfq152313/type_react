@@ -22,10 +22,10 @@ void main() {
         CoolWidget2(headline: 'Third Headline').r,
       ],
     ).r,
-    querySelector('#app-container'),
+    querySelector('#app-container')!,
   );
 
-  Future.delayed(Duration(seconds: 3), () {
-    ref.current.hello();
+  Future.delayed(const Duration(seconds: 3), () {
+    ref.current?.hello();
   });
 }

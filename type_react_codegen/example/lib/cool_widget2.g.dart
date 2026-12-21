@@ -29,10 +29,10 @@ class _$CoolWidget2TypedProps with ComponentProps implements CoolWidget2 {
   final Map props;
 
   @override
-  List<dynamic> get children => props['children'];
+  List<dynamic>? get children => props['children'] as List<dynamic>?;
 
   @override
-  String get headline => props['headline'];
+  String? get headline => props['headline'] as String?;
 }
 
 Map get _$defaultCoolWidget2Props => CoolWidget2().toMap();
@@ -42,7 +42,7 @@ mixin _$CoolWidget2State on TypedState {
   @override
   Map toMap() {
     final p = this as CoolWidget2State;
-    return {if (p.counter != null) 'counter': p.counter};
+    return {'counter': p.counter};
   }
 }
 
@@ -54,7 +54,7 @@ class _$CoolWidget2StateTypedState
   final Map state;
 
   @override
-  int get counter => state['counter'];
+  int get counter => state['counter'] as int;
 }
 
 Map get _$initCoolWidget2State => CoolWidget2State().toMap();
