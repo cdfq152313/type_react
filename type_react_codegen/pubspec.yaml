@@ -1,18 +1,18 @@
 name: type_react_codegen
 description: Code generation for type react.
 repository: https://github.com/cdfq152313/type_react
-version: 1.0.0
+version: 2.0.0
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: '>=3.11.0 <4.0.0'
 
 dependencies:
   type_react:
     path: ../type_react
-  analyzer: '>=6.0.0 <7.0.0'
-  build: ^2.4.0
+  analyzer: '>=14.0.0 <15.0.0'
+  build: '>=4.0.8 <6.0.0'
   collection: ^1.18.0
-  source_gen: ^1.5.0
+  source_gen: ^4.3.0
 
 dev_dependencies:
   lints: ^5.0.0

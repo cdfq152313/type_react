@@ -1,7 +1,6 @@
 import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/dart/element/nullability_suffix.dart';
 import 'package:analyzer/dart/element/type.dart';
-import 'package:analyzer/src/dart/element/inheritance_manager3.dart' show InheritanceManager3;
 
 const _excludeFieldsSet = {'r', 'factoryProxy', 'hashCode', 'runtimeType'};
 
@@ -18,18 +17,25 @@ abstract class GenerateElement {
   ];
 }
 
+/// Whether [variable] is a real instance field (explicitly declared, or declared by a primary constructor parameter),
+/// as opposed to one induced by an explicit getter/setter.
+bool _isDeclaredField(PropertyInducingElement variable) {
+  if (variable.isStatic) return false;
+  if (variable.isOriginDeclaration) return true;
+  return variable is FieldElement && variable.isOriginDeclaringFormalParameter;
+}
+
 List<PropertyInducingElement> _collectFields(ClassElement element) {
-  final manager = InheritanceManager3();
   final fieldMap = <String, PropertyInducingElement>{};
-  for (final accessor in manager.getInheritedConcreteMap2(element).values.whereType<PropertyAccessorElement>()) {
-    final variable = accessor.variable2;
-    if (variable != null && !variable.isStatic && !variable.isSynthetic) {
-      fieldMap[variable.name] = variable;
+  for (final accessor in element.inheritedConcreteMembers.values.whereType<PropertyAccessorElement>()) {
+    final variable = accessor.variable;
+    if (_isDeclaredField(variable)) {
+      fieldMap[variable.displayName] = variable;
     }
   }
   for (final field in element.fields) {
-    if (!field.isStatic && !field.isSynthetic) {
-      fieldMap[field.name] = field;
+    if (_isDeclaredField(field)) {
+      fieldMap[field.displayName] = field;
     }
   }
   return fieldMap.values.toList();
@@ -46,7 +52,7 @@ String _toMapEntry(PropertyInducingElement field) {
 
 String _typedGetter(PropertyInducingElement field, String mapName) {
   final typeStr = field.type.getDisplayString();
-  final name = field.name;
+  final name = field.displayName;
   if (field.type is DynamicType) {
     return "@override $typeStr get $name => $mapName['$name'];";
   }
@@ -55,7 +61,7 @@ String _typedGetter(PropertyInducingElement field, String mapName) {
 
 String _defaultMapExpr(ClassElement element) {
   final ctor = element.unnamedConstructor;
-  final canCallDefaultCtor = ctor != null && ctor.parameters.every((p) => !p.isRequired);
+  final canCallDefaultCtor = ctor != null && ctor.formalParameters.every((p) => !p.isRequired);
   if (canCallDefaultCtor) {
     return '${element.displayName}().toMap()';
   }
@@ -123,7 +129,7 @@ class GenerateState extends GenerateElement {
   @override
   void generate(StringBuffer buffer, ClassElement element) {
     final stateMixinName = '_\$${element.displayName}';
-    final fields = _collectFields(element).where((e) => !_excludeFieldsSet.contains(e.name)).toList();
+    final fields = _collectFields(element).where((e) => !_excludeFieldsSet.contains(e.displayName)).toList();
 
     buffer.writeln('/// State mixin');
     buffer.writeln('''
